@@ -106,10 +106,12 @@ var accessTokenRouteRules = map[string]accessTokenRouteRule{
 	"DELETE /api/user/oauth/bindings/:provider_id": accessTokenScopeRule("account_security:write"),
 
 	// router/api-router.go: /api/user (admin)
-	"GET /api/user/":                                   accessTokenScopeRule("user:read"),
-	"GET /api/user/topup":                              accessTokenScopeRule("billing:read"),
-	"POST /api/user/topup/complete":                    accessTokenScopeRule("billing:write"),
-	"GET /api/user/search":                             accessTokenScopeRule("user:read"),
+	"GET /api/user/":                accessTokenScopeRule("user:read"),
+	"GET /api/user/topup":           accessTokenScopeRule("billing:read"),
+	"POST /api/user/topup/complete": accessTokenScopeRule("billing:write"),
+	"GET /api/user/search":          accessTokenScopeRule("user:read"),
+	// router/api-router.go: root-only user picker for administrator token management.
+	"GET /api/user/options":                            accessTokenScopeRule("user:read"),
 	"GET /api/user/:id/oauth/bindings":                 accessTokenScopeRule("user:read"),
 	"DELETE /api/user/:id/oauth/bindings/:provider_id": accessTokenScopeRule("user:write"),
 	"DELETE /api/user/:id/bindings/:binding_type":      accessTokenScopeRule("user:write"),
